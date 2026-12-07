@@ -267,6 +267,7 @@ Promise.all([
     btn.addEventListener("focus", () => show(spot, s));
     btn.addEventListener("blur", () => { if (!coarse.matches) hide(spot); });
     btn.addEventListener("click", () => {
+      if (s.slug === "hawkins-national-laboratory") { hide(spot); openLab(); return; }
       show(spot, s);
       status.textContent = `${s.name}: ${s.blurb}`;
     });
@@ -288,7 +289,57 @@ document.addEventListener("keydown", e => {
 
 // Smooth, eased scrolling (Lenis)
 if (window.Lenis) {
-  const lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
+  const lenis = window.lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
+
+// Lab popup: floor plan + appearances by season
+const labDlg = document.getElementById("lab");
+let labData = null;
+async function openLab() {
+  if (!labData) {
+    labData = await fetch("lab.json").then(r => r.json());
+    const eps = labData.seasons.flatMap(s => s.episodes);
+    document.getElementById("lab-stat").textContent =
+      `Appears in ${eps.length} of ${labData.totalEpisodes} episodes listed here`;
+    document.getElementById("lab-note").textContent = labData.note;
+    const list = document.getElementById("lab-list");
+    for (const s of labData.seasons) {
+      const sec = document.createElement("section");
+      const h = document.createElement("h3");
+      h.textContent = `Season ${s.season}`;
+      const c = document.createElement("span");
+      c.className = "lab-count";
+      c.textContent = s.episodes.length ? `${s.episodes.length} episodes` : "Not yet listed";
+      h.append(c);
+      sec.append(h);
+      if (s.episodes.length) {
+        const ol = document.createElement("ol");
+        for (const e of s.episodes) {
+          const li = document.createElement("li");
+          const top = document.createElement("div");
+          top.className = "lab-ep";
+          top.textContent = `E${e.ep} · ${e.title}`;
+          if (e.time || e.flashback) {
+            const tag = document.createElement("span");
+            tag.className = "lab-tag";
+            tag.textContent = [e.time, e.flashback && "Flashback"].filter(Boolean).join(", ");
+            top.append(tag);
+          }
+          const p = document.createElement("p");
+          p.textContent = e.event;
+          li.append(top, p);
+          ol.append(li);
+        }
+        sec.append(ol);
+      }
+      list.append(sec);
+    }
+  }
+  window.lenis?.stop();
+  labDlg.showModal();
+}
+labDlg.addEventListener("close", () => window.lenis?.start());
+labDlg.querySelector(".lab-close").addEventListener("click", () => labDlg.close());
+labDlg.addEventListener("click", e => { if (e.target === labDlg) labDlg.close(); });
