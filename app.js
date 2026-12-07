@@ -294,51 +294,83 @@ if (window.Lenis) {
   requestAnimationFrame(raf);
 }
 
-// Lab popup: floor plan + appearances by season
+// Lab popup: floor plan + appearances, one season at a time (no scrolling)
 const labDlg = document.getElementById("lab");
 let labData = null;
+function labSeason(n) {
+  const s = labData.seasons.find(x => x.season === n);
+  document.querySelectorAll(".lab-tabs button").forEach(b => {
+    const on = +b.dataset.s === n;
+    b.setAttribute("aria-selected", on);
+    b.tabIndex = on ? 0 : -1;
+  });
+  const ol = document.getElementById("lab-eps");
+  ol.replaceChildren();
+  ol.classList.remove("swap"); void ol.offsetWidth; ol.classList.add("swap");
+  if (!s.episodes.length) {
+    const li = document.createElement("li");
+    li.className = "lab-empty";
+    li.textContent = `Season ${n} lab scenes are not verified yet.`;
+    ol.append(li);
+    return;
+  }
+  s.episodes.forEach((e, i) => {
+    const li = document.createElement("li");
+    li.style.setProperty("--i", i);
+    const ep = document.createElement("span");
+    ep.className = "lab-epn";
+    ep.textContent = `E${e.ep}`;
+    const body = document.createElement("div");
+    const t = document.createElement("p");
+    t.className = "lab-ept";
+    t.textContent = e.title;
+    if (e.time || e.flashback) {
+      const tag = document.createElement("span");
+      tag.className = "lab-tag";
+      tag.textContent = [e.time, e.flashback && "Flashback"].filter(Boolean).join(" · ");
+      t.append(tag);
+    }
+    const d = document.createElement("p");
+    d.className = "lab-epd";
+    d.textContent = e.event;
+    body.append(t, d);
+    li.append(ep, body);
+    ol.append(li);
+  });
+}
 async function openLab() {
   if (!labData) {
     labData = await fetch("lab.json").then(r => r.json());
-    const eps = labData.seasons.flatMap(s => s.episodes);
-    document.getElementById("lab-stat").textContent =
-      `Appears in ${eps.length} of ${labData.totalEpisodes} episodes listed here`;
+    const total = labData.seasons.reduce((n, s) => n + s.episodes.length, 0);
     document.getElementById("lab-note").textContent = labData.note;
-    const list = document.getElementById("lab-list");
+    labDlg.style.setProperty("--pct", (total / labData.totalEpisodes * 100).toFixed(1));
+    labDlg.dataset.total = total;
+    const tabs = document.getElementById("lab-tabs");
     for (const s of labData.seasons) {
-      const sec = document.createElement("section");
-      const h = document.createElement("h3");
-      h.textContent = `Season ${s.season}`;
-      const c = document.createElement("span");
-      c.className = "lab-count";
-      c.textContent = s.episodes.length ? `${s.episodes.length} episodes` : "Not yet listed";
-      h.append(c);
-      sec.append(h);
-      if (s.episodes.length) {
-        const ol = document.createElement("ol");
-        for (const e of s.episodes) {
-          const li = document.createElement("li");
-          const top = document.createElement("div");
-          top.className = "lab-ep";
-          top.textContent = `E${e.ep} · ${e.title}`;
-          if (e.time || e.flashback) {
-            const tag = document.createElement("span");
-            tag.className = "lab-tag";
-            tag.textContent = [e.time, e.flashback && "Flashback"].filter(Boolean).join(", ");
-            top.append(tag);
-          }
-          const p = document.createElement("p");
-          p.textContent = e.event;
-          li.append(top, p);
-          ol.append(li);
-        }
-        sec.append(ol);
-      }
-      list.append(sec);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.role = "tab";
+      b.dataset.s = s.season;
+      b.innerHTML = `<span>S${s.season}</span><small>${s.episodes.length || "?"}</small>`;
+      b.setAttribute("aria-label", `Season ${s.season}, ${s.episodes.length || "unverified"} episodes`);
+      b.addEventListener("click", () => labSeason(s.season));
+      tabs.append(b);
     }
+    tabs.addEventListener("keydown", e => {
+      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const btns = [...tabs.children], i = btns.indexOf(document.activeElement);
+      const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      n.focus(); n.click();
+    });
+    labSeason(1);
   }
   window.lenis?.stop();
   labDlg.showModal();
+  // count-up for the meter
+  const num = document.getElementById("lab-num"), end = +labDlg.dataset.total, t0 = performance.now();
+  labDlg.classList.remove("go"); void labDlg.offsetWidth; labDlg.classList.add("go");
+  const tick = t => { const k = Math.min(1, (t - t0) / 900); num.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
 }
 labDlg.addEventListener("close", () => window.lenis?.start());
 labDlg.querySelector(".lab-close").addEventListener("click", () => labDlg.close());

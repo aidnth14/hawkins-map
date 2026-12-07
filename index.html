@@ -26,16 +26,29 @@
 </main>
 
 <dialog class="lab" id="lab" aria-labelledby="lab-title">
-  <div class="lab-inner" data-lenis-prevent>
-    <button type="button" class="lab-close" aria-label="Close">&times;</button>
-    <h2 id="lab-title">Hawkins National Laboratory</h2>
-    <p class="lab-stat" id="lab-stat"></p>
+  <div class="lab-grid">
     <figure class="lab-plan">
-      <img src="lab-floorplan.webp" width="960" height="1155" alt="Sub-basement floor plan of Hawkins Lab" loading="lazy">
-      <figcaption>Sub-basement floor plan, researched and designed by .lke. on Discord.</figcaption>
+      <div class="lab-plan-frame">
+        <img src="lab-floorplan.webp" width="960" height="1155" alt="Sub-basement floor plan of Hawkins Lab" loading="lazy">
+        <span class="lab-ping" style="left:49.6%;top:29%"><span>Elevators</span></span>
+        <span class="lab-scan" aria-hidden="true"></span>
+      </div>
+      <figcaption>Sub-basement plan by .lke. on Discord</figcaption>
     </figure>
-    <div id="lab-list"></div>
-    <p class="lab-note" id="lab-note"></p>
+    <div class="lab-side">
+      <header class="lab-head">
+        <p class="lab-stamp">Classified</p>
+        <h2 id="lab-title">Hawkins National Laboratory</h2>
+        <div class="lab-meter">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="trk"/><circle cx="18" cy="18" r="15.9" class="val" id="lab-arc"/></svg>
+          <p><strong id="lab-num">0</strong><span>of 42 episodes</span></p>
+        </div>
+        <button type="button" class="lab-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="lab-tabs" role="tablist" id="lab-tabs"></div>
+      <ol class="lab-eps" id="lab-eps" role="tabpanel"></ol>
+      <p class="lab-note" id="lab-note"></p>
+    </div>
   </div>
 </dialog>
 

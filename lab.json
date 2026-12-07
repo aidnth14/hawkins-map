@@ -1,29 +1,107 @@
 {
  "title": "Hawkins National Laboratory",
- "note": "Episode list compiled from memory of the series, not from an official source. Seasons 3 and 5 are not yet verified, and no in-episode timestamps are published, so times are shown only where a scene is the cold open.",
+ "note": "Compiled from memory, not an official source. Seasons 3 and 5 unverified. Exact timestamps are not published.",
  "totalEpisodes": 42,
  "seasons": [
-  {"season": 1, "episodes": [
-   {"ep": 1, "title": "The Vanishing of Will Byers", "time": "Cold open", "event": "A scientist flees down a lab corridor and is taken in an elevator by an unseen creature, setting the story in motion."},
-   {"ep": 3, "title": "Holly, Jolly", "flashback": true, "event": "Eleven refuses to hurt a cat during an experiment and is dragged away to an isolation room."},
-   {"ep": 5, "title": "The Flea and the Acrobat", "event": "Hopper breaks into the lab, finds the gate to the Upside Down, and is caught and sedated."},
-   {"ep": 7, "title": "The Bathtub", "event": "Joyce and Hopper go to the lab to bargain for a way to reach Will and are taken into custody."},
-   {"ep": 8, "title": "The Upside Down", "event": "Dr. Brenner questions Hopper, then Joyce and Hopper suit up and cross into the Upside Down through the lab's gate."}
-  ]},
-  {"season": 2, "episodes": [
-   {"ep": 1, "title": "MADMAX", "event": "Will has a checkup with Dr. Owens, while lab workers burn the rot spreading through Hawkins' pumpkin fields."},
-   {"ep": 4, "title": "Will the Wise", "event": "After his episode, Will is brought back to the lab and examined by Dr. Owens."},
-   {"ep": 6, "title": "The Spy", "event": "A team enters the tunnels on Will's directions while the lab watches, and the soldiers are lured into a trap."},
-   {"ep": 8, "title": "The Mind Flayer", "event": "Demodogs overrun the lab. The group escapes, but Bob is killed on the way out."},
-   {"ep": 9, "title": "The Gate", "event": "Eleven closes the gate inside the lab while Hopper guards her."}
-  ]},
-  {"season": 3, "episodes": []},
-  {"season": 4, "episodes": [
-   {"ep": 1, "title": "The Hellfire Club", "time": "Cold open", "flashback": true, "event": "1979: a normal morning at Brenner's lab ends in the massacre of the test subjects and staff."},
-   {"ep": 5, "title": "The Nina Project", "flashback": true, "event": "Eleven relives her childhood at the lab, including the orderly who befriended her."},
-   {"ep": 6, "title": "The Dive", "flashback": true, "event": "Eleven's memories of the lab continue as the truth about the massacre gets closer."},
-   {"ep": 7, "title": "The Massacre at Hawkins Lab", "flashback": true, "event": "The full memory: One (Henry Creel) kills the children and staff, and Eleven banishes him to the Upside Down."}
-  ]},
-  {"season": 5, "episodes": []}
+  {
+   "season": 1,
+   "episodes": [
+    {
+     "ep": 1,
+     "title": "The Vanishing of Will Byers",
+     "time": "Cold open",
+     "event": "A scientist flees down a lab corridor and is taken in an elevator by an unseen creature, setting the story in motion."
+    },
+    {
+     "ep": 3,
+     "title": "Holly, Jolly",
+     "flashback": true,
+     "event": "Eleven refuses to hurt a cat during an experiment and is dragged away to an isolation room."
+    },
+    {
+     "ep": 5,
+     "title": "The Flea and the Acrobat",
+     "event": "Hopper breaks into the lab, finds the gate to the Upside Down, and is caught and sedated."
+    },
+    {
+     "ep": 7,
+     "title": "The Bathtub",
+     "event": "Joyce and Hopper go to the lab to bargain for a way to reach Will and are taken into custody."
+    },
+    {
+     "ep": 8,
+     "title": "The Upside Down",
+     "event": "Dr. Brenner questions Hopper, then Joyce and Hopper suit up and cross into the Upside Down through the lab's gate."
+    }
+   ]
+  },
+  {
+   "season": 2,
+   "episodes": [
+    {
+     "ep": 1,
+     "title": "MADMAX",
+     "event": "Will has a checkup with Dr. Owens, while lab workers burn the rot spreading through Hawkins' pumpkin fields."
+    },
+    {
+     "ep": 4,
+     "title": "Will the Wise",
+     "event": "After his episode, Will is brought back to the lab and examined by Dr. Owens."
+    },
+    {
+     "ep": 6,
+     "title": "The Spy",
+     "event": "A team enters the tunnels on Will's directions while the lab watches, and the soldiers are lured into a trap."
+    },
+    {
+     "ep": 8,
+     "title": "The Mind Flayer",
+     "event": "Demodogs overrun the lab. The group escapes, but Bob is killed on the way out."
+    },
+    {
+     "ep": 9,
+     "title": "The Gate",
+     "event": "Eleven closes the gate inside the lab while Hopper guards her."
+    }
+   ]
+  },
+  {
+   "season": 3,
+   "episodes": []
+  },
+  {
+   "season": 4,
+   "episodes": [
+    {
+     "ep": 1,
+     "title": "The Hellfire Club",
+     "time": "Cold open",
+     "flashback": true,
+     "event": "1979: a normal morning at Brenner's lab ends in the massacre of the test subjects and staff."
+    },
+    {
+     "ep": 5,
+     "title": "The Nina Project",
+     "flashback": true,
+     "event": "Eleven relives her childhood at the lab, including the orderly who befriended her."
+    },
+    {
+     "ep": 6,
+     "title": "The Dive",
+     "flashback": true,
+     "event": "Eleven's memories of the lab continue as the truth about the massacre gets closer."
+    },
+    {
+     "ep": 7,
+     "title": "The Massacre at Hawkins Lab",
+     "flashback": true,
+     "event": "The full memory: One (Henry Creel) kills the children and staff, and Eleven banishes him to the Upside Down."
+    }
+   ]
+  },
+  {
+   "season": 5,
+   "episodes": []
+  }
  ]
 }
