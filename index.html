@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hawkins Map</title>
+<meta name="description" content="Interactive fan map of Hawkins, Indiana. Hover a sticker to explore.">
+<meta name="theme-color" content="#fcfcfc">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="map.webp" imagesrcset="map-sm.webp 1130w, map.webp 2260w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 class="sr-only">Hawkins, Indiana: interactive map</h1>
+  <div class="map" id="map">
+    <img class="map-base" src="map.webp" srcset="map-sm.webp 1130w, map.webp 2260w" sizes="100vw" fetchpriority="high" decoding="async" width="2260" height="2784" alt="Hand drawn street map of Hawkins with location stickers">
+  </div>
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="footer">
+  <img class="footer-logo" src="logo.webp" width="480" height="177" alt="Stranger Things" loading="lazy" translate="no">
+  <p>A fan made, non commercial tribute. Not affiliated with or endorsed by Netflix.</p>
+  <p class="copy">&copy; Netflix. All media on this site except the map drawing, including the Stranger Things name, characters, locations and imagery, belongs to Netflix and Stranger Things. The map drawing is original fan artwork.</p>
+  <p class="copy">Hawkins High School photo &copy; Christo45951886-X.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
